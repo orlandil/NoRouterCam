@@ -9,7 +9,7 @@ router, no server, no app: every preview opens in one page on your phone, and ea
 
 - **Records to microSD:** a photo every minute (adjustable) and, on motion, a burst of 1 or 2 photos per second
 - Archive by day and hour, played back like a film from the phone; the oldest photos are deleted when space runs out
-- Quiet by default: the pages show one still per camera every 10 seconds; live view starts only when you ask for it
+- Quiet by default: the pages show one still per camera every 3 to 60 seconds, adjusting to link speed and number of cameras; live view starts only when you ask for it
 - Works without internet; home WiFi is optional
 - Password-protected pages, sealed messages between cameras
 - Pages in English and Italian, 3D-printable cases in `case/`

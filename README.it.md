@@ -33,7 +33,7 @@ Metti una microSD FAT32 in ogni telecamera: ognuna registra per conto suo, anche
 - **Archivio** nella pagina della telecamera: scegli giorno e ora, o un movimento, e riproduci le foto in sequenza.
 - Scegli quanti giorni tenere; altrimenti le più vecchie si cancellano quando finisce lo spazio.
 
-Le pagine mostrano un fotogramma ogni 10 secondi per telecamera; la diretta parte solo quando la chiedi.
+Le pagine mostrano un fotogramma per telecamera ogni 3-60 secondi, regolandosi da sole sulla velocità del collegamento e sul numero di telecamere; la diretta parte solo quando la chiedi.
 
 Sono sequenze di foto, non file video, e non c'è l'audio. Senza microSD restano anteprime e diretta.
 

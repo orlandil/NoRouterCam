@@ -1,7 +1,7 @@
 // NoRouterCam — pagina d'insieme (servita dal capo su http://192.168.4.1/): l'anteprima di tutte le telecamere della
 // rete, che compaiono da sole quando si accendono. Un tocco apre la pagina vera di quella telecamera (/cam).
 // Le anteprime le chiede il browser direttamente a ogni telecamera, una alla volta (il capo non inoltra immagini):
-// ognuna si aggiorna ogni 10 secondi. Senza internet l'ora la dà questa pagina (/api/ora).
+// ognuna si aggiorna ogni 3-60 secondi: si regola da sola su quanto è veloce il collegamento e su quante sono. Senza internet l'ora la dà questa pagina (/api/ora).
 // Aggiornamento di data e ora: finché una telecamera non conferma (ora vera, foto già spostate) la sua anteprima non
 // si apre e mostra l'avanzamento; in alto quante sono pronte. PAGINA_ATTESA: /cam di una telecamera in quel momento.
 // ⚙ = rete WiFi di casa (facoltativa): la scelta si manda a ogni telecamera dell'elenco (/api/esterna), per ultima a
@@ -76,7 +76,7 @@ function elenco(){
       if(!x){
         const a=document.createElement("a");a.className="t";
         a.innerHTML=`<div class="img"><img alt=""><div class="no">${T("Carico…","Loading…")}</div><div class="att" hidden><span></span><div class="bar"><i></i></div></div></div><div class="n"><b></b><span></span></div>`;
-        x={a,img:a.querySelector("img"),no:a.querySelector(".no"),att:a.querySelector(".att"),url:"",errori:0,poi:0};tiles.set(c.mac,x);
+        x={a,img:a.querySelector("img"),no:a.querySelector(".no"),att:a.querySelector(".att"),url:"",errori:0,ult:0,ms:0};tiles.set(c.mac,x);
       }
       x.ip=c.ip;x.a.href=`http://${c.ip}/cam#k=${SIC.tok()}`;x.a.querySelector("b").textContent=bello(c.nome);
       // finché non ha confermato data e ora (e spostato le foto) non si apre
@@ -100,17 +100,19 @@ let elencoT=0;
 function quanto(c){return c.corr&&c.tot?Math.min(99,Math.round(c.fatti*100/c.tot)):0}
 function perc(c){return !c.corr?T("Aspetto data e ora…","Waiting for date and time…"):!c.tot?T("Preparo le foto…","Preparing the photos…")
   :T(`Sposto le foto: ${c.fatti} di ${c.tot}`,`Moving the photos: ${c.fatti} of ${c.tot}`)}
-// un fotogramma ogni OGNI ms per telecamera, uno alla volta: solo per vedere com'è la situazione, senza caricare
-// telecamere e rete (la diretta si chiede dalla pagina della telecamera)
-const OGNI=10000;
+// un fotogramma alla volta, solo per vedere com'è la situazione (la diretta si chiede dalla pagina della telecamera).
+// Ogni quanto lo decide la rete: 3 volte il tempo misurato per un giro di tutte, da 3 a 60 secondi. Se va bene sono di più, se
+// il collegamento è lento o le telecamere sono tante calano: resta occupata al massimo un terzo del tempo circa
+const ogni=()=>Math.min(60000,Math.max(3000,3*[...tiles.values()].reduce((s,x)=>s+x.ms,0)));
+const poi=x=>x.ult+(x.errori&&x.errori<3?3000:ogni());
 function prossima(){
-  const l=[...tiles.values()].filter(x=>Date.now()>=x.poi).sort((a,b)=>a.poi-b.poi);
+  const l=[...tiles.values()].filter(x=>Date.now()>=poi(x)).sort((a,b)=>a.ult-b.ult);
   if(!l.length||document.hidden){setTimeout(prossima,500);return}
-  const x=l[0],c=new AbortController(),to=setTimeout(()=>c.abort(),6000);
+  const x=l[0],t0=Date.now(),c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
   fetch(`http://${x.ip}/foto.jpg?t=${Date.now()}`,{signal:c.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{
-    const u=URL.createObjectURL(b);x.img.src=u;if(x.url)URL.revokeObjectURL(x.url);x.url=u;x.errori=0;x.poi=Date.now()+OGNI;x.no.hidden=true;
+    const u=URL.createObjectURL(b);x.img.src=u;if(x.url)URL.revokeObjectURL(x.url);x.url=u;x.errori=0;x.ult=Date.now();x.ms=x.ult-t0;x.no.hidden=true;
     x.a.querySelector(".n span").textContent=new Date().toLocaleTimeString(EN?"en-GB":"it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  }).catch(()=>{x.poi=Date.now()+(x.errori<3?3000:OGNI);if(++x.errori>=3){x.no.hidden=false;x.no.textContent=T("Non risponde: è accesa?","Not answering: is it on?")}})
+  }).catch(()=>{x.ult=Date.now();if(++x.errori>=3){x.ms=0;x.no.hidden=false;x.no.textContent=T("Non risponde: è accesa?","Not answering: is it on?")}})
   .finally(()=>{clearTimeout(to);setTimeout(prossima,250)});
 }
 // ---- rete WiFi di casa ----

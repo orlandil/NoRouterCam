@@ -249,8 +249,9 @@ let live=false,snapTimer=0,flash=false,files=[],day="",hour="",ev="",playTimer=0
 
 // ---- vista ----
 // la telecamera tiene al massimo 7 collegamenti: con le impostazioni aperte la foto qui sotto (coperta) non si aggiorna
-// un fotogramma ogni 10 s, solo per vedere com'è la situazione: la diretta parte solo con il suo tasto
-function snap(){ if(live)return; if(document.hidden||$("#setDlg").open){ snapTimer=setTimeout(snap,1000); return; } const i=$("#live"); i.onload=()=>{snapTimer=setTimeout(snap,10000)}; i.onerror=()=>{snapTimer=setTimeout(snap,3000)}; i.src=q("/foto.jpg","&t="+Date.now()); }
+// un fotogramma ogni 3-60 s (pausa = 3 volte il tempo che ci mette ad arrivare: se la rete fatica cala), solo per vedere
+// com'è la situazione: la diretta parte solo con il suo tasto
+function snap(){ if(live)return; if(document.hidden||$("#setDlg").open){ snapTimer=setTimeout(snap,1000); return; } const i=$("#live"),t0=Date.now(); i.onload=()=>{snapTimer=setTimeout(snap,Math.min(60000,Math.max(3000,3*(Date.now()-t0))))}; i.onerror=()=>{snapTimer=setTimeout(snap,3000)}; i.src=q("/foto.jpg","&t="+Date.now()); }
 function setLive(on){
   live=on; clearTimeout(snapTimer);
   $("#bLive").classList.toggle("on",on); $("#bLive").textContent=T(on?"Ferma diretta":"Diretta");

@@ -110,7 +110,7 @@ with sync_playwright() as pw:
     chieste = []; pg.on("request", lambda r: chieste.append(r.url))
     pg.goto(A + "/"); pg.wait_for_timeout(13000); n1, chieste[:] = [sum(f"127.0.0.{i}:{PORTA}/foto.jpg" in u for u in chieste) for i in (1, 2)], []
     pg.goto(B + "/cam"); pg.wait_for_timeout(13000); n2 = sum("/foto.jpg" in u for u in chieste)
-    bene(n1 == [2, 2] and n2 == 2 and not any("/stream" in u for u in chieste), f"calma: un fotogramma ogni 10 s ({n1}, {n2} in 13 s) e nessuna diretta non chiesta")
+    bene(all(3 <= n <= 5 for n in n1 + [n2]) and not any("/stream" in u for u in chieste), f"calma: un fotogramma ogni 3 s circa con la rete buona ({n1}, {n2} in 13 s) e nessuna diretta non chiesta")
     pg.click("#bLive"); pg.wait_for_timeout(300); bene(any(":81/stream" in u for u in chieste), "diretta solo con il suo tasto")
     pg.click("#setBtn"); pg.screenshot(path=OUT + "/cam.png")
     pg.evaluate("setGo&&document.querySelector('#uBtn')&&0"); bin_ = OUT + "/f.bin"; open(bin_, "wb").write(b"\xe9" * 5000)
