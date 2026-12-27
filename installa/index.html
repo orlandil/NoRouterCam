@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoRouterCam · Install</title>
+<meta name="description" content="Install NoRouterCam on an ESP32-CAM from the browser, with a USB cable.">
+<link rel="icon" href="favicon.svg">
+<!-- ESP Web Tools (Apache-2.0, esphome/esp-web-tools): scrive il firmware dal browser attraverso il cavo USB -->
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#1b2430;--muted:#5a6675;--line:#d8dee6;--main:#1f6feb;--warn:#c77700;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2129;--text:#e8edf3;--muted:#9aa7b6;--line:#303a46;--warn:#f0a030}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:44px;height:44px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.1rem;margin:26px 0 8px}
+a{color:var(--main)}
+.lang{margin-left:auto}
+.lang button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+.lang button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.muted{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn{border-color:var(--warn)}
+ol,ul{padding-left:22px;margin:0}li{margin:4px 0}
+.inst{width:100%;padding:14px;border:0;border-radius:10px;background:var(--main);color:#fff;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer}
+code{background:var(--line);padding:0 4px;border-radius:4px}
+[data-l]{display:none}
+html[lang=it] [data-l=it],html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="favicon.svg" alt="">
+  <h1>NoRouterCam</h1>
+  <div class="lang"><button data-set="en">English</button> <button data-set="it">Italiano</button></div>
+</header>
+<p class="muted"><span data-l="en">Version</span><span data-l="it">Versione</span> @VERSIONE@ · <a href="https://github.com/orlandil/NoRouterCam">GitHub</a></p>
+
+<p data-l="en">ESP32-CAMs that record to microSD and find each other, with no router. Install the firmware from here with a USB cable, <b>nothing to download</b>.</p>
+<p data-l="it">ESP32-CAM che registrano su microSD e si trovano da sole, senza router. Da qui installi il firmware con un cavo USB, <b>senza scaricare niente</b>.</p>
+
+<div class="box warn">
+  <span data-l="en"><b>Not yet tested on real hardware.</b> If you try it, tell us how it went in the <a href="https://github.com/orlandil/NoRouterCam/issues">issues</a>.</span>
+  <span data-l="it"><b>Non ancora provata su schede vere.</b> Se la provi, scrivi com'è andata nelle <a href="https://github.com/orlandil/NoRouterCam/issues">segnalazioni</a>.</span>
+</div>
+
+<h2 data-l="en">Boards</h2><h2 data-l="it">Schede</h2>
+<ul>
+  <li><b>ESP32-CAM AI-Thinker</b> <span data-l="en">with PSRAM, on its USB base (ESP32-CAM-MB) or a serial adapter</span><span data-l="it">con PSRAM, sulla basetta USB (ESP32-CAM-MB) o con un adattatore seriale</span></li>
+  <li><b>ESP32-S3-CAM N16R8</b> <span data-l="en">(16 MB flash, 8 MB PSRAM), “COM” USB port</span><span data-l="it">(16 MB di flash, 8 MB di PSRAM), presa USB «COM»</span></li>
+</ul>
+<p class="muted" data-l="en">The right firmware is chosen by itself. Other ESP32 boards will not work.</p>
+<p class="muted" data-l="it">Il firmware giusto viene scelto da solo. Altre schede ESP32 non funzionano.</p>
+
+<h2 data-l="en">Install</h2><h2 data-l="it">Installa</h2>
+<div class="box">
+  <ol data-l="en">
+    <li>Use <b>Chrome</b> or <b>Edge</b> on a computer.</li>
+    <li>Connect the board with a USB cable that carries data.</li>
+    <li>Press <b>Install</b> and choose the port (usually “USB”, “CP210x” or “CH340”).</li>
+    <li>New board: tick <b>Erase device</b>. To update a camera and keep its settings, leave it off.</li>
+  </ol>
+  <ol data-l="it">
+    <li>Usa <b>Chrome</b> o <b>Edge</b> su un computer.</li>
+    <li>Collega la scheda con un cavo USB che porta i dati.</li>
+    <li>Premi <b>Installa</b> e scegli la porta (di solito «USB», «CP210x» o «CH340»).</li>
+    <li>Scheda nuova: spunta <b>Erase device</b> (cancella tutto). Per aggiornare una telecamera e tenere le impostazioni, lascialo spento.</li>
+  </ol>
+</div>
+<esp-web-install-button manifest="manifest.json">
+  <button class="inst" slot="activate"><span data-l="en">Install</span><span data-l="it">Installa</span></button>
+  <span slot="unsupported"></span><span slot="not-allowed"></span>
+</esp-web-install-button>
+<div class="box warn" id="nonsup" hidden>
+  <span data-l="en">This browser cannot write to the boards: open the page with Chrome or Edge on a computer.</span>
+  <span data-l="it">Questo browser non può scrivere sulle schede: apri la pagina con Chrome o Edge su un computer.</span>
+</div>
+
+<h2 data-l="en">Then</h2><h2 data-l="it">Dopo</h2>
+<div class="box">
+  <ol data-l="en">
+    <li>Put in a FAT32 microSD and press <b>RST</b>.</li>
+    <li>From the phone join the WiFi network <b>Camera-Setup-…</b>, password <code>camera-setup</code>. The page opens by itself, otherwise go to <code>http://192.168.5.1</code></li>
+    <li>First camera: choose network name and passwords. The others: “Add it to the others”, with the same values.</li>
+  </ol>
+  <ol data-l="it">
+    <li>Inserisci una microSD FAT32 e premi <b>RST</b>.</li>
+    <li>Dal telefono entra nella rete WiFi <b>Camera-Setup-…</b>, password <code>camera-setup</code>. La pagina si apre da sola, altrimenti vai su <code>http://192.168.5.1</code></li>
+    <li>Prima telecamera: scegli nome della rete e password. Le altre: «Aggiungila alle altre», con gli stessi dati.</li>
+  </ol>
+</div>
+
+<h2 data-l="en">It does not connect?</h2><h2 data-l="it">Non si collega?</h2>
+<p data-l="en">Hold <b>BOOT</b> (or <b>IO0</b>), press and release <b>RST</b>, release BOOT and try again. With a serial adapter, connect IO0 to GND before powering the board and remove it afterwards.</p>
+<p data-l="it">Tieni premuto <b>BOOT</b> (o <b>IO0</b>), premi e lascia <b>RST</b>, lascia BOOT e riprova. Con un adattatore seriale, collega IO0 a GND prima di dare corrente e toglilo alla fine.</p>
+
+<h2 data-l="en">Update without a cable</h2><h2 data-l="it">Aggiornare senza cavo</h2>
+<p><span data-l="en">Download the file and load it from the camera page, Settings → General → Update:</span><span data-l="it">Scarica il file e caricalo dalla pagina della telecamera, Impostazioni → Generali → Aggiornamento:</span>
+<a href="firmware/camera/firmware.bin" download="noroutercam-esp32cam.bin">ESP32-CAM</a> · <a href="firmware/camera_s3/firmware.bin" download="noroutercam-esp32s3.bin">ESP32-S3-CAM</a></p>
+</main>
+<script>
+let lang = null;
+try { lang = localStorage.getItem("lang"); } catch (e) {}
+if (lang !== "it" && lang !== "en") lang = /^it\b/i.test(navigator.language || "") ? "it" : "en";
+function mostra() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-set]").forEach(b => b.classList.toggle("on", b.dataset.set === lang));
+}
+document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { lang = b.dataset.set; try { localStorage.setItem("lang", lang); } catch (e) {} mostra(); });
+mostra();
+document.getElementById("nonsup").hidden = "serial" in navigator && window.isSecureContext;
+</script>
+</body>
+</html>

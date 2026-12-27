@@ -9,7 +9,8 @@ app: tutte le anteprime si aprono in una pagina sul telefono, e ogni telecamera 
 
 ## Prima accensione
 
-1. Carica il firmware (vedi [Schede](#schede)) e accendi.
+1. **[Installa il firmware dal browser](https://orlandil.github.io/NoRouterCam/)** con un cavo USB (Chrome o Edge su un
+   computer), oppure compilalo (vedi [Schede](#schede)). Poi accendi.
 2. Entra nella rete WiFi **Camera-Setup-XXXX** (password `camera-setup`). La pagina si apre da sola, altrimenti apri
    http://192.168.5.1
 3. Scegli **È la prima telecamera** e scrivi:

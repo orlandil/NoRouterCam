@@ -16,7 +16,8 @@ router, no server, no app: every preview opens in one page on your phone, and ea
 
 ## First start
 
-1. Flash the board (see [Boards](#boards)) and power it on.
+1. **[Install the firmware from the browser](https://orlandil.github.io/NoRouterCam/)** with a USB cable (Chrome or Edge on a
+   computer), or build it yourself (see [Boards](#boards)). Then power the board on.
 2. Join the WiFi network **Camera-Setup-XXXX** (password `camera-setup`). The page opens by itself, otherwise open
    http://192.168.5.1
 3. Choose **It is the first camera** and enter:
