@@ -180,11 +180,28 @@ static bool trovaEsterna() {
   return ok;
 }
 
+// Il controllo di wifi_vivo.h ricorda se chi fa la rete ha mai risposto al ping. Il capo risponde sempre, un router di
+// casa può non farlo mai: la memoria è separata, altrimenti passando dal capo a quel router il WiFi si rifarebbe senza
+// fine. Quella della rete di casa riparte da capo quando se ne sceglie un'altra (v = versione della scelta)
+static void vivoRete(bool casa, uint32_t v = 0) {
+  static bool risponde[2] = {false, false};
+  static int8_t rete = -1;
+  static uint32_t vCasa = 0;
+  if (rete >= 0) risponde[rete] = wifiVivo.risponde;
+  if (casa && v != vCasa) {
+    vCasa = v;
+    risponde[1] = false;
+  }
+  rete = casa;
+  wifiVivo.risponde = risponde[rete];
+}
+
 static void entra(const uint8_t* bssid) {
   Log.printf("Rete \"%s\" trovata (capo %02X:%02X:%02X:%02X:%02X:%02X): entro\n", RETE_NOME, bssid[0], bssid[1],
              bssid[2], bssid[3], bssid[4], bssid[5]);
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);   // diretta fluida
+  vivoRete(false);
   WiFi.begin(RETE_NOME, RETE_PASS, RETE_CANALE, bssid);
   stato = OSPITE;
 }
@@ -227,10 +244,12 @@ static void entraEsterna() {
   xSemaphoreTake(mtx, portMAX_DELAY);
   strlcpy(s, extS, sizeof(s));
   strlcpy(p, extP, sizeof(p));
+  uint32_t v = extV;
   nTel = 0;
   xSemaphoreGive(mtx);
   Log.printf("Rete di casa \"%s\" trovata: entro\n", s);
   ultimoMotivo = 0;
+  vivoRete(true, v);
   WiFi.begin(s, p);
   stato = ESTERNA;
 }
